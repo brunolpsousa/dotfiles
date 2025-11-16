@@ -1720,6 +1720,7 @@ arch-base() {
                   [[ "$gitSigningKey" && "$gitKeygrip" ]] && touch "$GNUPGHOME/{gpg-agent.conf,sshcontrol}" &&
                     git config --global user.signingKey "$gitSigningKey" &&
                     git config --global commit.gpgsign true &&
+                    git config --global tag.gpgsign true &&
                     echo "$gitKeygrip" >> "$GNUPGHOME/sshcontrol" &&
                     echo -e 'enable-ssh-support\ndefault-cache-ttl 28800\nmax-cache-ttl 86400\ndefault-cache-ttl-ssh 28800 max-cache-ttl-ssh 86400' >> "$GNUPGHOME/gpg-agent.conf"
                   git config --global alias.brcd 'branch --sort=-committerdate'
