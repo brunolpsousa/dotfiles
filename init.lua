@@ -88,10 +88,10 @@ local function toggle_theme()
 end
 
 local function diagnostic_goto(next, severity)
-	local go = next and vim.diagnostic.goto_next or vim.diagnostic.goto_prev
+	local count = next and 1 or -1
 	severity = severity and vim.diagnostic.severity[severity] or nil
 	return function()
-		go({ severity = severity })
+		vim.diagnostic.jump({ count = count, float = true, severity = severity })
 	end
 end
 
@@ -120,7 +120,7 @@ end
 
 local function lsp_on_rename(from, to)
 	for _, client in ipairs(vim.lsp.get_clients()) do
-		if client.supports_method("workspace/willRenameFiles") then
+		if client.supports_method("workspace/willRenameFiles", 0) then
 			local resp = client.request_sync("workspace/willRenameFiles", {
 				files = {
 					{
@@ -128,7 +128,7 @@ local function lsp_on_rename(from, to)
 						newUri = vim.uri_from_fname(to),
 					},
 				},
-			}, 1000, 0)
+			}, {}, 1000, 0)
 			if resp and resp.result then
 				vim.lsp.util.apply_workspace_edit(resp.result, client.offset_encoding)
 			end
@@ -731,14 +731,14 @@ if pcall(require, "lazy") then
 				-- 		},
 				-- 	},
 				-- },
-				{
-					"Exafunction/codeium.nvim",
-					config = function()
-						require("codeium").setup({
-							config_path = vim.fn.stdpath("config") .. "/codeium/config.json",
-						})
-					end,
-				},
+				-- {
+				-- 	"Exafunction/codeium.nvim",
+				-- 	config = function()
+				-- 		require("codeium").setup({
+				-- 			config_path = vim.fn.stdpath("config") .. "/codeium/config.json",
+				-- 		})
+				-- 	end,
+				-- },
 			},
 			config = function()
 				local cmp = require("cmp")
@@ -1355,9 +1355,8 @@ if pcall(require, "lazy") then
 				end
 
 				vim.diagnostic.config(config)
-				vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, { border = "rounded" })
-				vim.lsp.handlers["textDocument/signatureHelp"] =
-					vim.lsp.with(vim.lsp.handlers.signature_help, { border = "rounded" })
+				vim.lsp.handlers["textDocument/hover"] = vim.lsp.buf.hover({ border = "rounded" })
+				vim.lsp.handlers["textDocument/signatureHelp"] = vim.lsp.buf.signature_help({ border = "rounded" })
 			end,
 			config = function()
 				local capabilities = vim.lsp.protocol.make_client_capabilities()
@@ -1402,18 +1401,20 @@ if pcall(require, "lazy") then
 							workingDirectory = { mode = "auto" },
 						}
 
-						local util = require("lspconfig/util")
-						if util.path.exists("node_modules/eslint") then
+						if vim.uv.fs_stat("node_modules/eslint") then
 							goto lsp_setup
 						end
 
-						local node_path = util.find_node_modules_ancestor(vim.fn.expand("%:p:h"))
-						if node_path and util.path.exists(node_path .. "/node_modules/eslint") then
+						local node_path = vim.fs.dirname(
+							vim.fs.find("node_modules", { path = vim.fn.expand("%:p:h"), upward = true })[1]
+						)
+						if node_path and vim.uv.fs_stat(node_path .. "/node_modules/eslint") then
 							goto lsp_setup
 						end
 
-						local git_path = util.find_git_ancestor(vim.fn.expand("%:p:h"))
-						if git_path and util.path.exists(git_path .. "/node_modules/eslint") then
+						local git_path =
+							vim.fs.dirname(vim.fs.find(".git", { path = vim.fn.expand("%:p:h"), upward = true })[1])
+						if git_path and vim.uv.fs_stat(git_path .. "/node_modules/eslint") then
 							goto lsp_setup
 						end
 
@@ -1487,7 +1488,7 @@ if pcall(require, "lazy") then
 					end
 
 					::lsp_setup::
-					require("lspconfig")[server].setup(opts)
+					vim.lsp.config(server, opts)
 				end
 			end,
 		},
@@ -1560,7 +1561,13 @@ if pcall(require, "lazy") then
 				vim.g.loaded_netrw = 1
 				vim.g.loaded_netrwPlugin = 1
 				if vim.fn.argc(-1) == 1 then
-					local stat = vim.uv.fs_stat(vim.fn.argv(0))
+					local arg = vim.fn.argv(0)
+					local stat = nil
+					if type(arg) == "table" then
+						stat = vim.uv.fs_stat(arg[1])
+					else
+						stat = vim.uv.fs_stat(arg)
+					end
 					if stat and stat.type == "directory" then
 						require("neo-tree")
 					end
