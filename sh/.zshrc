@@ -88,10 +88,15 @@ setopt cdable_vars
 # Treat the ‘#’, ‘~’ and ‘^’ characters as part of patterns for filename generation,
 # etc. (An initial unquoted ‘~’ always produces named directory expansion.)
 setopt extended_glob
+# Allows glob patterns to sort filenames based on the numerical value of embedded
+# numbers rather than standard lexicographic (ASCII) order
+setopt numeric_glob_sort
 # No history beep
 setopt no_hist_beep
 # Write to the history file immediately, not when the shell exits.
 setopt inc_append_history
+# Expire dups first
+setopt hist_expire_dups_first
 # Prevent record in history entry if preceding them with at least one space
 setopt hist_ignore_space
 # Remove superfluous blanks from each command line being added to the history list
