@@ -7,129 +7,135 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
-  "title_bar": {
-    "show_sign_in": false
-  },
+  "auto_indent_on_paste": false,
+  "auto_signature_help": true,
+  "autosave": "off",
+  "base_keymap": "VSCode",
+  "buffer_font_fallbacks": [".SystemUIFont"],
+  "buffer_font_family": "JetBrainsMono Nerd Font",
+  "buffer_font_size": 14.0,
+  "buffer_line_height": "comfortable",
+  "colorize_brackets": false,
+  "ensure_final_newline_on_save": true,
+  "format_on_save": "on",
+  "hover_popover_delay": 10000,
+  "hover_popover_sticky": true,
+  "icon_theme": "Zed (Default)",
+  "line_ending": "enforce_lf",
+  "linked_edits": true,
+  "middle_click_paste": false,
+  "proxy": "",
+  "relative_line_numbers": "disabled",
+  "semantic_tokens": "off",
+  "show_edit_predictions": true,
+  "show_signature_help_after_edits": true,
+  "show_whitespaces": "boundary",
+  "tab_size": 2,
+  "ui_font_size": 16.0,
+  "use_smartcase_search": true,
+  "wrap_guides": [80, 120],
   "agent": {
     "dock": "right",
     "favorite_models": [],
-    "model_parameters": []
+    "model_parameters": [],
   },
   "agent_servers": {
     "claude-acp": {
-      "type": "registry"
-    }
+      "type": "registry",
+    },
   },
-  "proxy": "",
-  "preview_tabs": {
-    "enable_preview_from_file_finder": false
+  "buffer_font_features": {
+    "calt": false,
+    "liga": false,
   },
-  "tabs": {
-    "show_diagnostics": "errors",
-    "file_icons": false
+  "file_types": {
+    "Env": [".env*", "env.*", ".*conf", ".*config"],
+    "Git Attributes": ["**/{git,.git,.git/info}/attributes"],
+    "Git Config": [
+      "*.gitconfig",
+      "**/{git,.git,.git/modules,.git/modules/*}/config",
+    ],
+    "Git Ignore": ["**/{git,.git}/ignore", "**/.git/info/exclude"],
+    "JSON": [".prettierrc"],
+    "Shell Script": ["tmux.conf"],
   },
-  "status_bar": {
-    "show_active_file": false
-  },
-  "search": {
-    "center_on_match": true
-  },
-  "use_smartcase_search": true,
+  "file_scan_inclusions": [".env*", "env.*"],
+  "file_scan_exclusions": [
+    "**/.git",
+    "**/.svn",
+    "**/.hg",
+    "**/.jj",
+    "**/CVS",
+    "**/.DS_Store",
+    "**/Thumbs.db",
+    "**/.classpath",
+    "**/.settings",
+  ],
   "languages": {
     "Java": {
-      "format_on_save": "off"
-    }
+      "format_on_save": "off",
+    },
   },
-  "prettier": {
-    "allowed": true
-  },
-  "colorize_brackets": false,
-  "middle_click_paste": false,
-  "toolbar": {
-    "code_actions": true
-  },
-  "relative_line_numbers": "disabled",
-  "which_key": {
-    "enabled": true
-  },
-  "buffer_line_height": "comfortable",
-  "icon_theme": "Zed (Default)",
-  "wsl_connections": [
-    {
-      "distro_name": "Arch",
-      "user": null,
-      "projects": [
-        {
-          "paths": [
-            "/home/bruno/Code/ms/troubleticket-api"
-          ]
-        },
-        {
-          "paths": [
-            "/home/bruno/Code/portal-backend"
-          ]
-        }
-      ]
-    }
-  ],
-  "terminal": {
-    "font_size": 13.0,
-    "font_family": "JetBrainsMono Nerd Font",
-    "cursor_shape": "bar",
-    "blinking": "on",
-    "max_scroll_history_lines": 10000
+  "minimap": {
+    "show": "auto",
   },
   "project_panel": {
     "dock": "left",
-    "sort_mode": "directories_first"
-  },
-  "base_keymap": "VSCode",
-  "show_signature_help_after_edits": true,
-  "auto_signature_help": true,
-  "minimap": {
-    "show": "auto"
+    "sort_mode": "directories_first",
   },
   "scrollbar": {
     "axes": {
       "horizontal": true,
-      "vertical": false
-    }
+      "vertical": false,
+    },
   },
-  "hover_popover_sticky": true,
-  "hover_popover_delay": 10000,
-  "buffer_font_fallbacks": [
-    "Droid Sans Mono",
-    "monospace",
-    "monospace"
-  ],
-  "buffer_font_family": "JetBrainsMono Nerd Font",
-  "file_types": {
-    "json": [
-      ".prettierrc"
-    ],
-    "properties": [
-      ".env*",
-      "env.*"
-    ]
+  "preview_tabs": {
+    "enable_preview_multibuffer_from_code_navigation": false,
+    "enable_preview_from_project_panel": true,
+    "enable_preview_from_file_finder": false,
   },
-  "auto_indent_on_paste": false,
-  "linked_edits": true,
-  "show_whitespaces": "boundary",
-  "show_edit_predictions": true,
-  "semantic_tokens": "off",
-  "line_ending": "enforce_lf",
-  "ensure_final_newline_on_save": true,
-  "format_on_save": "on",
-  "wrap_guides": [
-    80,
-    120
-  ],
-  "tab_size": 2,
-  "ui_font_size": 16.0,
-  "buffer_font_size": 14.0,
+  "search": {
+    "center_on_match": true,
+  },
+  "status_bar": {
+    "show_active_file": false,
+  },
+  "terminal": {
+    "env": {
+      "GIT_EDITOR": "zed --wait",
+    },
+    "font_size": 13.0,
+    "font_family": "JetBrainsMono Nerd Font",
+    "cursor_shape": "bar",
+    "blinking": "on",
+    "max_scroll_history_lines": 10000,
+  },
+  "prettier": {
+    "allowed": true,
+  },
+  "tabs": {
+    "show_diagnostics": "errors",
+    "file_icons": false,
+  },
   "theme": {
     "mode": "system",
     "light": "Dayfox - blurred",
     "dark": "Carbonfox - blurred",
   },
+  "title_bar": {
+    "show_sign_in": false,
+  },
+  "toolbar": {
+    "code_actions": false,
+  },
+  "which_key": {
+    "enabled": true,
+  },
+  "wsl_connections": [
+    {
+      "distro_name": "Arch",
+      "user": null,
+      "projects": [],
+    },
+  ],
 }
