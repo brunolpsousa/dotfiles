@@ -1,0 +1,135 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "title_bar": {
+    "show_sign_in": false
+  },
+  "agent": {
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": []
+  },
+  "agent_servers": {
+    "claude-acp": {
+      "type": "registry"
+    }
+  },
+  "proxy": "",
+  "preview_tabs": {
+    "enable_preview_from_file_finder": false
+  },
+  "tabs": {
+    "show_diagnostics": "errors",
+    "file_icons": false
+  },
+  "status_bar": {
+    "show_active_file": false
+  },
+  "search": {
+    "center_on_match": true
+  },
+  "use_smartcase_search": true,
+  "languages": {
+    "Java": {
+      "format_on_save": "off"
+    }
+  },
+  "prettier": {
+    "allowed": true
+  },
+  "colorize_brackets": false,
+  "middle_click_paste": false,
+  "toolbar": {
+    "code_actions": true
+  },
+  "relative_line_numbers": "disabled",
+  "which_key": {
+    "enabled": true
+  },
+  "buffer_line_height": "comfortable",
+  "icon_theme": "Zed (Default)",
+  "wsl_connections": [
+    {
+      "distro_name": "Arch",
+      "user": null,
+      "projects": [
+        {
+          "paths": [
+            "/home/bruno/Code/ms/troubleticket-api"
+          ]
+        },
+        {
+          "paths": [
+            "/home/bruno/Code/portal-backend"
+          ]
+        }
+      ]
+    }
+  ],
+  "terminal": {
+    "font_size": 13.0,
+    "font_family": "JetBrainsMono Nerd Font",
+    "cursor_shape": "bar",
+    "blinking": "on",
+    "max_scroll_history_lines": 10000
+  },
+  "project_panel": {
+    "dock": "left",
+    "sort_mode": "directories_first"
+  },
+  "base_keymap": "VSCode",
+  "show_signature_help_after_edits": true,
+  "auto_signature_help": true,
+  "minimap": {
+    "show": "auto"
+  },
+  "scrollbar": {
+    "axes": {
+      "horizontal": true,
+      "vertical": false
+    }
+  },
+  "hover_popover_sticky": true,
+  "hover_popover_delay": 10000,
+  "buffer_font_fallbacks": [
+    "Droid Sans Mono",
+    "monospace",
+    "monospace"
+  ],
+  "buffer_font_family": "JetBrainsMono Nerd Font",
+  "file_types": {
+    "json": [
+      ".prettierrc"
+    ],
+    "properties": [
+      ".env*",
+      "env.*"
+    ]
+  },
+  "auto_indent_on_paste": false,
+  "linked_edits": true,
+  "show_whitespaces": "boundary",
+  "show_edit_predictions": true,
+  "semantic_tokens": "off",
+  "line_ending": "enforce_lf",
+  "ensure_final_newline_on_save": true,
+  "format_on_save": "on",
+  "wrap_guides": [
+    80,
+    120
+  ],
+  "tab_size": 2,
+  "ui_font_size": 16.0,
+  "buffer_font_size": 14.0,
+  "theme": {
+    "mode": "system",
+    "light": "Dayfox - blurred",
+    "dark": "Carbonfox - blurred",
+  },
+}
