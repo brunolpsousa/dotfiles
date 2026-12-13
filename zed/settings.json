@@ -35,29 +35,32 @@
   "use_smartcase_search": true,
   "wrap_guides": [80, 120],
   "agent": {
+    "threads_sidebar": {
+      "position": "right"
+    },
     "dock": "right",
     "favorite_models": [],
-    "model_parameters": [],
+    "model_parameters": []
   },
   "agent_servers": {
     "claude-acp": {
-      "type": "registry",
-    },
+      "type": "registry"
+    }
   },
   "buffer_font_features": {
     "calt": false,
-    "liga": false,
+    "liga": false
   },
   "file_types": {
     "Env": [".env*", "env.*", ".*conf", ".*config"],
     "Git Attributes": ["**/{git,.git,.git/info}/attributes"],
     "Git Config": [
       "*.gitconfig",
-      "**/{git,.git,.git/modules,.git/modules/*}/config",
+      "**/{git,.git,.git/modules,.git/modules/*}/config"
     ],
     "Git Ignore": ["**/{git,.git}/ignore", "**/.git/info/exclude"],
     "JSON": [".prettierrc"],
-    "Shell Script": ["tmux.conf"],
+    "Shell Script": ["tmux.conf"]
   },
   "file_scan_inclusions": [".env*", "env.*"],
   "file_scan_exclusions": [
@@ -69,73 +72,73 @@
     "**/.DS_Store",
     "**/Thumbs.db",
     "**/.classpath",
-    "**/.settings",
+    "**/.settings"
   ],
   "languages": {
     "Java": {
-      "format_on_save": "off",
-    },
+      "format_on_save": "off"
+    }
   },
   "minimap": {
-    "show": "auto",
+    "show": "auto"
   },
   "project_panel": {
     "dock": "left",
-    "sort_mode": "directories_first",
+    "sort_mode": "directories_first"
   },
   "scrollbar": {
     "axes": {
       "horizontal": true,
-      "vertical": false,
-    },
+      "vertical": false
+    }
   },
   "preview_tabs": {
     "enable_preview_multibuffer_from_code_navigation": false,
     "enable_preview_from_project_panel": true,
-    "enable_preview_from_file_finder": false,
+    "enable_preview_from_file_finder": false
   },
   "search": {
-    "center_on_match": true,
+    "center_on_match": true
   },
   "status_bar": {
-    "show_active_file": false,
+    "show_active_file": false
   },
   "terminal": {
     "env": {
-      "GIT_EDITOR": "zed --wait",
+      "GIT_EDITOR": "zed --wait"
     },
     "font_size": 13.0,
     "font_family": "JetBrainsMono Nerd Font",
     "cursor_shape": "bar",
     "blinking": "on",
-    "max_scroll_history_lines": 10000,
+    "max_scroll_history_lines": 10000
   },
   "prettier": {
-    "allowed": true,
+    "allowed": true
   },
   "tabs": {
     "show_diagnostics": "errors",
-    "file_icons": false,
+    "file_icons": false
   },
   "theme": {
     "mode": "system",
     "light": "Dayfox - blurred",
-    "dark": "Carbonfox - blurred",
+    "dark": "Carbonfox - blurred"
   },
   "title_bar": {
-    "show_sign_in": false,
+    "show_sign_in": false
   },
   "toolbar": {
-    "code_actions": false,
+    "code_actions": false
   },
   "which_key": {
-    "enabled": true,
+    "enabled": true
   },
   "wsl_connections": [
     {
       "distro_name": "Arch",
       "user": null,
-      "projects": [],
-    },
-  ],
+      "projects": []
+    }
+  ]
 }
