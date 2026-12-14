@@ -79,6 +79,13 @@
       "format_on_save": "off"
     }
   },
+  "lsp": {
+    "jdtls": {
+      "settings": {
+        "java_home": "/usr/lib/jvm/java-27-openjdk"
+      }
+    }
+  },
   "minimap": {
     "show": "auto"
   },
